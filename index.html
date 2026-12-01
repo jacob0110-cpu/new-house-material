@@ -61,6 +61,10 @@
         .swatch-quartz-gray { background: #8E908F; }
         .swatch-corian-white { background: #F2F1ED; }
     
+        .swatch-polished-beige { background: linear-gradient(135deg, #F3EAD8 0%, #E9DBC0 50%, #F1E6D0 100%); }
+        .swatch-wood-a { background: repeating-linear-gradient(95deg, #A97A4C 0px, #94673C 6px, #B0834F 13px); }
+        .swatch-wood-b { background: repeating-linear-gradient(95deg, #9C7B5E 0px, #876A50 7px, #A78667 14px); }
+        .swatch-wood-c { background: repeating-linear-gradient(95deg, #CDA373 0px, #BF9462 6px, #D2AA7C 12px); }
         @media print {
             body > *:not(#previewModal) { display: none !important; }
             #previewModal { position: static !important; background: #fff !important; display: block !important; }
@@ -213,7 +217,7 @@
                         <!-- 1. 室內地坪 -->
                         <div>
                             <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-                                <label class="text-sm font-bold text-stone-800">1. 室內地坪（90×90cm 石英磚）</label>
+                                <label class="text-sm font-bold text-stone-800">1. 室內地坪（石英磚／海島型木地板）</label>
                                 <span class="text-xs text-accent-gold font-medium">※ 全室至多可選 2 種材質分區配置</span>
                             </div>
                             <div id="sim-floor-zone-label" class="hidden text-xs font-semibold text-stone-600 mb-1.5">客廳・餐廳・廚房</div>
@@ -464,12 +468,12 @@
                 id: 1,
                 category: '地坪',
                 space: '客廳、餐廳、廚房、臥室',
-                material: '90*90CM石英磚（1. 自然面-米白 [標配]、2. 自然面-銀影灰）',
+                material: '90*90CM石英磚（1. 自然面-米白 [標配]、2. 自然面-銀影灰、3. 拋光-亮米白）；昇詮企業海島型木地板（方案A SC-526F、方案B SC-526H、方案C SC-526W）',
                 statusLabel: '可選色',
                 symbol: '○',
                 statusType: 'can_change',
-                notes: '標配材料為90*90CM石英磚「1.自然面-米白」。室內地坪至多得選擇兩種不同材質配置（例如客、餐廳、廚房為一種材質；臥室區為另一種材質），惟實際施作範圍及分界位置，仍須依本公司規劃及現場施工條件為準。',
-                highlights: ['至多兩種不同材質配置', '標配：自然面-米白']
+                notes: '標配材料為90*90CM石英磚「1.自然面-米白」。室內地坪至多得選擇兩種不同材質配置（例如客、餐廳、廚房為一種材質；臥室區為另一種材質），惟實際施作範圍及分界位置，仍須依本公司規劃及現場施工條件為準。地板樣品頁另列昇詮企業海島型木地板三款（方案A SC-526F、方案B SC-526H、方案C SC-526W）及冠軍磁磚拋光石英磚「亮米白 TMB9090G10P」，樣品頁所列用途為客／餐／臥。',
+                highlights: ['至多兩種不同材質配置', '標配：自然面-米白', '另提供海島型木地板']
             },
             {
                 id: 2,
@@ -717,8 +721,12 @@
          */
         const SIMULATOR_DATA = {
             floor: [
-                { id: 'f1', name: '1. 自然面-米白', tag: '標配', swatch: 'swatch-beige', desc: '90×90cm 石英磚，溫潤明亮' },
-                { id: 'f2', name: '2. 自然面-銀影灰', tag: '選色', swatch: 'swatch-silver-gray', desc: '90×90cm 石英磚，現代洗鍊' }
+                { id: 'f1', name: '1. 自然面-米白', tag: '標配', swatch: 'swatch-beige', desc: '冠軍磁磚 GD90139｜90×90cm 自然面石英磚（方案C）' },
+                { id: 'f2', name: '2. 自然面-銀影灰', tag: '選色', swatch: 'swatch-silver-gray', desc: '冠軍磁磚 GD90140｜90×90cm 自然面石英磚（方案B）' },
+                { id: 'f3', name: '3. 拋光-亮米白', tag: '選色', swatch: 'swatch-polished-beige', desc: '冠軍磁磚 TMB9090G10P｜90×90cm 拋光石英磚（方案A）' },
+                { id: 'w1', name: '木地板 方案A', tag: '選色', swatch: 'swatch-wood-a', desc: '昇詮企業 海島型木地板 SC-526F｜深木紋' },
+                { id: 'w2', name: '木地板 方案B', tag: '選色', swatch: 'swatch-wood-b', desc: '昇詮企業 海島型木地板 SC-526H｜中木紋' },
+                { id: 'w3', name: '木地板 方案C', tag: '選色', swatch: 'swatch-wood-c', desc: '昇詮企業 海島型木地板 SC-526W｜淺木紋' }
             ],
             bath: [
                 { id: 'b1', name: '方案1 義大利洞石白', tag: '標配', swatch: 'swatch-travertine-white', desc: '30×60地磚 + 45×90壁磚' },
@@ -1122,7 +1130,7 @@
             const s = state.simSelection, std = standardSel();
             const defs = state.floorSplit
                 ? [['floor', 'floor', '室內地坪｜客廳・餐廳・廚房', 1], ['floorBed', 'floor', '室內地坪｜臥室', 1]]
-                : [['floor', 'floor', '室內地坪｜全室（90×90石英磚）', 1]];
+                : [['floor', 'floor', '室內地坪｜全室', 1]];
             defs.push(['bath', 'bath', '浴室壁／地磚（單一方案）', 7], ['cabinet', 'cabinet', '廚具門板色系', 16], ['countertop', 'countertop', '廚具檯面材質', 16]);
             return defs.map(([key, group, label, specId]) => ({
                 key, group, label, specId,
@@ -1198,6 +1206,7 @@
                 ? `<strong>地坪配置：</strong>已分區為「${findOpt('floor', s.floor).name}」＋「${findOpt('floor', s.floorBed).name}」，分界位置依建設公司規劃為準。`
                 : '<strong>地坪配置：</strong>全室採同一材質；若要客餐廚與臥室不同材質，請勾選上方「地坪分區配置」（至多 2 種）。'));
             alerts.push(box('bg-white border-stone-200 text-stone-700', '•', `<strong>浴室套用：</strong>單一浴室的壁磚與地磚統一套用「${findOpt('bath', s.bath).name}」，不可混搭。`));
+            if (s.floor.startsWith('w')) alerts.push(box('bg-accent-amberLight/70 border-accent-amber/20 text-stone-800', '!', '<strong>木地板：</strong>樣品頁所列用途為客／餐／臥；' + (state.floorSplit ? '客餐廚區含廚房' : '全室選用時含廚房') + '，廚房地坪可否使用木地板請向建設公司確認。'));
             alerts.push(changed.length
                 ? box('bg-accent-amberLight/70 border-accent-amber/20 text-stone-800', '★', `<strong>${SIZE_LABEL[state.size]}戶型：</strong>有 ${changed.length} 項與標配不同，需於客變期間正式提出選色申請。`)
                 : box('bg-accent-sageLight/70 border-accent-sage/20 text-stone-800', '✓', `<strong>${SIZE_LABEL[state.size]}戶型：</strong>目前全部為標配，無需辦理選色。`));
